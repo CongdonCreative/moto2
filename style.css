@@ -23,7 +23,7 @@ body {
   display: block;
 }
 
-/* Layout */
+/* Overlay layout */
 .poster{
   position: relative;
   z-index: 1;
@@ -33,22 +33,23 @@ body {
   align-items: start;
   justify-items: center;
   padding: clamp(0.75rem, 3.5vw, 2.5rem);
-  gap: clamp(0.10rem, 0.8vh, 0.4rem);
+  gap: clamp(0.10rem, 0.8vh, 0.4rem); /* tighter: banner sits closer to brand */
 }
 
-/* Top brand (racer red) */
+/* Brand */
 .brand-top{
   margin: clamp(0.25rem, 1vh, 0.6rem) 0 0;
   font-weight: 1000;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #d60c0c;
+  color: #d60c0c; /* racer red */
   text-shadow: 0 0 24px rgba(214,12,12,0.25);
   font-size: clamp(1.8rem, 7vw, 3.8rem);
 }
 
-/* Compact glassy panel */
+/* Banner panel */
 .panel{
+  align-self: start; /* pull toward brand */
   place-self: center;
   width: min(680px, 88vw);
   padding: clamp(0.9rem, 2.2vw, 1.4rem) clamp(1rem, 3vw, 1.6rem);
@@ -61,9 +62,7 @@ body {
   box-shadow: 0 22px 50px rgba(0,0,0,0.55), 0 6px 18px rgba(0,0,0,0.4);
   backdrop-filter: blur(3px) saturate(115%);
   -webkit-backdrop-filter: blur(3px) saturate(115%);
-  /* Small margin; JS enforces the big gaps to the track */
-  align-self: start;
-  margin-bottom: clamp(0.5rem, 3vh, 5vh);
+  margin-bottom: clamp(0.5rem, 3vh, 5vh); /* small; JS enforces big gaps to track */
 }
 
 /* Type */
@@ -91,5 +90,5 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce){
-  /* JS will render a single frame; no changes needed here */
+  /* JS renders a single frame */
 }
